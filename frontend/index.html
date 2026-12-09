@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стоимости владения оборудованием</title>
+<style>
+:root{color-scheme:light;--ink:#172e32;--muted:#4b6263;--green:#006454;--line:#cbd9d5;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5f2;color:var(--ink);font:16px/1.5 "Geist",system-ui,sans-serif}
+main{width:min(980px,calc(100% - 32px));margin:40px auto}
+header{margin-bottom:28px} h1{max-width:760px;font-size:clamp(2rem,4vw,3.2rem);line-height:1.04;letter-spacing:-.05em;margin:.2em 0}
+h2{font-size:1.24rem;margin:0 0 16px}.muted,small{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:4px;font-weight:600}small{font-weight:400}
+input,button{font:inherit}input{width:100%;border:1px solid #9db1ad;border-radius:8px;padding:9px 10px;color:var(--ink)}
+button{border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;padding:9px 14px;cursor:pointer}
+button.secondary{color:var(--green);background:white}button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}a{color:var(--green)}ul{padding-left:22px}
+#status{min-height:1.5em;color:#8a2c23}.result{border-left:4px solid var(--green)}
+[hidden]{display:none!important}@media(max-width:600px){main{margin:22px auto}.grid{grid-template-columns:1fr}}
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<p class="muted">Курсовой проект · Вариант 73</p>
+<h1>Калькулятор стоимости владения оборудованием</h1>
+</header>
+<form id="login" class="card">
+<h2>Вход</h2>
+<div class="grid">
+<label>Логин<input name="username" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+</div>
+<p class="muted">Учебный вход — user1 / user1</p>
+<button>Войти</button>
+</form>
+<section id="workspace" hidden>
+<form id="assessment" class="card">
+<h2>Параметры оборудования</h2>
+<div class="grid">
+<label>Первоначальная стоимость, ₽<input name="price" type="number" min="0.01" max="1000000000000" step="any" value="100000" required></label>
+<label>Срок службы, лет<input name="lifetime" type="number" min="1" max="100" step="any" value="5" required></label>
+<label>Эксплуатационные расходы за год, ₽<input name="running" type="number" min="0" max="1000000000000" step="any" value="10000" required></label>
+<label>Ремонт за год, ₽<input name="repairs" type="number" min="0" max="1000000000000" step="any" value="5000" required></label>
+<label>Часов работы за год<input name="hours" type="number" min="1" max="8760" step="any" value="2000" required></label>
+<label>Годовой доход или экономия, ₽<small>Необязательно, используется для срока окупаемости</small><input name="income" type="number" min="0" max="1000000000000" step="any" value="50000"></label>
+</div>
+<div class="actions"><button>Рассчитать</button><button type="button" class="secondary" id="logout">Выйти</button></div>
+</form>
+<section id="result" class="card result" hidden aria-live="polite">
+<h2>Результат</h2><ul></ul>
+</section>
+<section class="card"><h2>Последние расчёты</h2><div id="history"></div></section>
+</section>
+<p id="status" role="status"></p>
+<a href="api.html">Консоль REST API</a>
+</main>
+</body>
+</html>
